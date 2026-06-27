@@ -1,0 +1,239 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html.dark {
+    color-scheme: dark;
+    --bg: #0c0f1a;
+    --bg-raised: #12182b;
+    --text: #f1f5f9;
+    --text-muted: #94a3b8;
+    --text-subtle: #64748b;
+    --border: rgba(255, 255, 255, 0.1);
+    --glass-bg: rgba(255, 255, 255, 0.04);
+    --glass-border: rgba(255, 255, 255, 0.08);
+    --glass-strong-bg: rgba(255, 255, 255, 0.07);
+    --glass-strong-border: rgba(255, 255, 255, 0.12);
+    --input-bg: rgba(255, 255, 255, 0.05);
+    --input-focus-bg: rgba(255, 255, 255, 0.07);
+    --select-option-bg: #1a2235;
+    --select-option-text: #f1f5f9;
+    --orb-1: rgba(124, 108, 246, 0.2);
+    --orb-2: rgba(56, 189, 248, 0.12);
+    --orb-3: rgba(244, 114, 182, 0.08);
+    --gradient-from: #c4b5fd;
+    --gradient-via: #c7d2fe;
+    --gradient-to: #a5f3fc;
+    --scrollbar: rgba(255, 255, 255, 0.1);
+    --scrollbar-hover: rgba(255, 255, 255, 0.2);
+    --modal-bg: rgba(18, 24, 43, 0.97);
+    --overlay: rgba(0, 0, 0, 0.6);
+    --badge-bg: rgba(124, 108, 246, 0.12);
+    --badge-border: rgba(124, 108, 246, 0.3);
+    --badge-text: #c4b5fd;
+  }
+
+  html.light {
+    color-scheme: light;
+    --bg: #f4f6fb;
+    --bg-raised: #ffffff;
+    --text: #0f172a;
+    --text-muted: #475569;
+    --text-subtle: #64748b;
+    --border: rgba(15, 23, 42, 0.1);
+    --glass-bg: rgba(255, 255, 255, 0.85);
+    --glass-border: rgba(15, 23, 42, 0.08);
+    --glass-strong-bg: rgba(255, 255, 255, 0.95);
+    --glass-strong-border: rgba(15, 23, 42, 0.1);
+    --input-bg: #ffffff;
+    --input-focus-bg: #ffffff;
+    --select-option-bg: #ffffff;
+    --select-option-text: #0f172a;
+    --orb-1: rgba(99, 102, 241, 0.14);
+    --orb-2: rgba(14, 165, 233, 0.1);
+    --orb-3: rgba(236, 72, 153, 0.08);
+    --gradient-from: #4f46e5;
+    --gradient-via: #6366f1;
+    --gradient-to: #0891b2;
+    --scrollbar: rgba(15, 23, 42, 0.12);
+    --scrollbar-hover: rgba(15, 23, 42, 0.22);
+    --modal-bg: rgba(255, 255, 255, 0.98);
+    --overlay: rgba(15, 23, 42, 0.35);
+    --badge-bg: rgba(99, 102, 241, 0.1);
+    --badge-border: rgba(99, 102, 241, 0.25);
+    --badge-text: #4f46e5;
+  }
+
+  * {
+    border-color: var(--border);
+  }
+
+  html {
+    @apply scroll-smooth antialiased;
+  }
+
+  body {
+    min-height: 100vh;
+    background-color: var(--bg);
+    color: var(--text);
+    font-family: Vazirmatn, system-ui, sans-serif;
+    transition: background-color 0.35s ease, color 0.35s ease;
+  }
+
+  html.dark body {
+    background-image:
+      radial-gradient(ellipse 80% 50% at 50% -20%, rgba(124, 108, 246, 0.18), transparent),
+      radial-gradient(ellipse 60% 40% at 100% 0%, rgba(56, 189, 248, 0.08), transparent),
+      radial-gradient(ellipse 50% 30% at 0% 100%, rgba(244, 114, 182, 0.06), transparent);
+  }
+
+  html.light body {
+    background-image:
+      radial-gradient(ellipse 80% 50% at 50% -20%, rgba(99, 102, 241, 0.1), transparent),
+      radial-gradient(ellipse 60% 40% at 100% 0%, rgba(14, 165, 233, 0.07), transparent),
+      radial-gradient(ellipse 50% 30% at 0% 100%, rgba(236, 72, 153, 0.05), transparent);
+  }
+
+  ::selection {
+    @apply bg-indigo-500/30;
+  }
+
+  html.dark ::selection {
+    @apply text-white;
+  }
+
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: var(--scrollbar);
+    border-radius: 9999px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--scrollbar-hover);
+  }
+
+  select option {
+    background-color: var(--select-option-bg);
+    color: var(--select-option-text);
+  }
+}
+
+@layer components {
+  .text-muted {
+    color: var(--text-muted);
+  }
+
+  .text-subtle {
+    color: var(--text-subtle);
+  }
+
+  .glass {
+    border: 1px solid var(--glass-border);
+    background: var(--glass-bg);
+    @apply backdrop-blur-xl;
+    transition: background-color 0.35s ease, border-color 0.35s ease;
+  }
+
+  .glass-strong {
+    border: 1px solid var(--glass-strong-border);
+    background: var(--glass-strong-bg);
+    @apply backdrop-blur-2xl;
+    transition: background-color 0.35s ease, border-color 0.35s ease;
+  }
+
+  .gradient-text {
+    background: linear-gradient(to left, var(--gradient-from), var(--gradient-via), var(--gradient-to));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .btn-primary {
+    @apply relative overflow-hidden rounded-xl px-5 py-2.5 text-sm font-semibold text-white transition-all duration-300 active:scale-[0.98];
+    background: linear-gradient(to left, #7c3aed, #4f46e5, #7c3aed);
+    box-shadow: 0 0 40px -8px rgba(124, 108, 246, 0.45);
+  }
+
+  .btn-primary:hover {
+    @apply scale-[1.02];
+    box-shadow: 0 0 50px -8px rgba(124, 108, 246, 0.55);
+  }
+
+  html.light .btn-primary {
+    background: linear-gradient(to left, #6366f1, #4f46e5, #6366f1);
+    box-shadow: 0 4px 20px -4px rgba(79, 70, 229, 0.45);
+  }
+
+  .btn-ghost {
+    @apply rounded-xl px-4 py-2 text-sm font-medium transition-all duration-200;
+    border: 1px solid var(--border);
+    background: var(--input-bg);
+    color: var(--text-muted);
+  }
+
+  .btn-ghost:hover {
+    color: var(--text);
+    border-color: var(--glass-strong-border);
+    background: var(--input-focus-bg);
+  }
+
+  .input-field {
+    @apply w-full rounded-xl px-4 py-3 text-sm outline-none transition-all duration-200;
+    border: 1px solid var(--border);
+    background: var(--input-bg);
+    color: var(--text);
+  }
+
+  .input-field::placeholder {
+    color: var(--text-subtle);
+  }
+
+  .input-field:focus {
+    border-color: rgba(124, 108, 246, 0.5);
+    background: var(--input-focus-bg);
+    box-shadow: 0 0 0 3px rgba(124, 108, 246, 0.15);
+  }
+
+  html.light .input-field:focus {
+    border-color: rgba(79, 70, 229, 0.45);
+    box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.12);
+  }
+
+  .select-field {
+    @apply w-full cursor-pointer appearance-none rounded-xl py-3 pl-10 pr-4 text-sm outline-none transition-all duration-200;
+    border: 1px solid var(--border);
+    background-color: var(--input-bg);
+    background-image: none !important;
+    color: var(--text);
+  }
+
+  .select-field:focus {
+    border-color: rgba(124, 108, 246, 0.5);
+    box-shadow: 0 0 0 3px rgba(124, 108, 246, 0.15);
+  }
+
+  html.light .select-field:focus {
+    border-color: rgba(79, 70, 229, 0.45);
+    box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.12);
+  }
+
+  .modal-panel {
+    border: 1px solid var(--glass-border);
+    background: var(--modal-bg);
+    @apply backdrop-blur-2xl;
+  }
+
+  .modal-overlay {
+    background: var(--overlay);
+    @apply backdrop-blur-sm;
+  }
+}
